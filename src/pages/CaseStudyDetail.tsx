@@ -22,7 +22,7 @@ export default function CaseStudyDetail() {
     <section className="max-w-6xl mx-auto px-6">
       <h1 className="text-3xl font-bold">{study.title}</h1>
 
-      <p className="text-gray-500 mb-2">
+      <p className="text-gray-500 mb-10">
         {study?.company} · {study?.role} · {study?.duration}
       </p>
 
