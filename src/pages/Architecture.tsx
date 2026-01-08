@@ -1,8 +1,8 @@
 
 const Architecture = () => {
   return (
-    <div>
-      <h1 className="text-3xl font-bold mb-4">Architecture</h1>
+    <section className="max-w-6xl mx-auto px-6">
+       <h1 className="text-3xl font-bold mb-10">Architecture</h1>
       <p>This project uses a modular architecture:</p>
       <ul className="list-disc list-inside ml-4 mt-2">
         <li>`app/`: App bootstrap and core providers.</li>
@@ -20,7 +20,7 @@ const Architecture = () => {
   maintainability in enterprise-grade applications.
 </p>
 
-    </div>
+    </section>
   );
 };
 
