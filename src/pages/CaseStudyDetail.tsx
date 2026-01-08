@@ -19,7 +19,7 @@ export default function CaseStudyDetail() {
   }
 
   return (
-    <section className="max-w-4xl mx-auto px-6 space-y-6">
+    <section className="max-w-6xl mx-auto px-6">
       <h1 className="text-3xl font-bold">{study.title}</h1>
 
       <p className="text-gray-500">
