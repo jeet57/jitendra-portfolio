@@ -22,21 +22,21 @@ export default function CaseStudyDetail() {
     <section className="max-w-6xl mx-auto px-6">
       <h1 className="text-3xl font-bold">{study.title}</h1>
 
-      <p className="text-gray-500">
+      <p className="text-gray-500 mb-2">
         {study?.company} · {study?.role} · {study?.duration}
       </p>
 
-      <div>
+      <div className="mb-2">
         <h3 className="font-semibold mb-2">Problem</h3>
         <p>{study?.problem}</p>
       </div>
 
-      <div>
+      <div className="mb-2">
         <h3 className="font-semibold mb-2">Solution</h3>
         <p>{study?.solution}</p>
       </div>
 
-      <div>
+      <div className="mb-2"> 
         <h3 className="font-semibold mb-2">Impact</h3>
         <ul className="list-disc pl-5 space-y-1">
           {study.impact.map((item) => (
