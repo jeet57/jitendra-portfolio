@@ -135,26 +135,29 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Improved accessibility of investor information"
     ],
   },
-
-  {
-    id: "additional-projects",
-    title: "Additional Client & Product Projects",
-    company: "Jireh Software Solutions & Regnant Technologies",
-    role: "Web / Software Developer",
-    duration: "2016 – 2019",
-    tech: [
-      "React",
-      "PHP",
-      "CodeIgniter",
-      "MySQL",
-      "JavaScript",
-      "WordPress"
-    ],
-    impact: [
-      "Built property management platforms, education portals, and tourism booking systems",
-      "Developed dynamic web applications using PHP and MySQL",
-      "Delivered responsive, cross-browser compatible UIs",
-      "Gained strong foundation in frontend, backend, and production support"
-    ],
-  },
+{
+  id: "additional-projects",
+  title: "Additional Client & Product Projects",
+  company: "Jireh Software Solutions & Regnant Technologies",
+  role: "Web / Software Developer",
+  duration: "2016 – 2019",
+  tech: [
+    "React",
+    "PHP",
+    "CodeIgniter",
+    "MySQL",
+    "JavaScript",
+    "WordPress"
+  ],
+  problem:
+    "Multiple clients required web-based solutions to support business operations such as property management, education platforms, tourism bookings, and internal reporting systems.",
+  solution:
+    "Designed and developed dynamic web applications using PHP, MySQL, and JavaScript. Built responsive user interfaces, integrated backend APIs, and customized WordPress solutions based on client requirements.",
+  impact: [
+    "Delivered multiple production-ready client applications across different domains",
+    "Implemented responsive and cross-browser compatible UIs",
+    "Built strong foundations in frontend-backend integration",
+    "Gained real-world experience in deployment, maintenance, and client support"
+  ],
+}
 ];
