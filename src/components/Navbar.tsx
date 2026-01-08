@@ -1,7 +1,5 @@
-// import React from 'react';
- import { Link } from 'react-router-dom';
 //  import ThemeToggle from './ThemeToggle';
- import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { NAV_ITEMS } from "../config/navigation";
 
 export default function Navbar() {
