@@ -2,7 +2,7 @@ import { experience } from "../data/experience.data";
 
 export default function Experience() {
   return (
-    <section className="max-w-5xl mx-auto px-6">
+    <section className="max-w-6xl mx-auto px-6">
       <h2 className="text-3xl font-bold mb-10">
         Professional Experience
       </h2>
