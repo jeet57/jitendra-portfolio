@@ -35,8 +35,8 @@ export default function Contact() {
 
         <p>
           <span className="font-semibold">GitHub:</span>{" "}
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">
-            github.com/your-username
+          <a href="https://github.com/jeet57" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">
+            https://github.com/jeet57
           </a>
         </p>
       </div>
