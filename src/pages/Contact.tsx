@@ -1,6 +1,6 @@
 export default function Contact() {
   return (
-    <section className="max-w-4xl mx-auto px-6">
+    <section className="max-w-6xl mx-auto px-6">
       <h2 className="text-3xl font-bold mb-6">Contact</h2>
 
       <p className="text-gray-600 mb-8">
