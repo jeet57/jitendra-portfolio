@@ -32,8 +32,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "The existing configurable form engine was built using legacy Angular, which had become difficult to scale, maintain, and optimize as business workflows increased in complexity.",
     solution:
-      "Led the migration from Angular to React using a metadata-driven architecture. Designed reusable form components, centralized state management with Redux Toolkit, and implemented performance optimizations using code-splitting, lazy loading, and memoization.",
-    impact: [
+     "Did the migration of the form engine from Angular to React using a configuration-based architecture. Designed reusable form components with support for dynamic field visibility, default values, validations, and rule-based UI behavior. Implemented centralized state management using Redux Toolkit and optimized performance through code-splitting, lazy loading, and memoization.",
+   impact: [
+       "Enabled rapid configuration of complex enterprise forms without duplicating UI code",
+      "Allowed teams to shift form logic from code to configuration, reducing time-to-market",
       "Migrated a complex enterprise form engine from Angular to React",
       "Enabled faster onboarding of new business workflows through configuration",
       "Reduced initial load time by ~30%",
