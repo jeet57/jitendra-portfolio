@@ -31,12 +31,36 @@ export default function CaseStudyCard({ study }: Props) {
         ))}
       </div>
 
-      <Link
-        to={`/case-studies/${study.id}`}
-        className="text-blue-600 dark:text-blue-400 font-medium"
-      >
-        View Case Study →
-      </Link>
+      <div className="flex items-center gap-4">
+        <Link
+          to={`/case-studies/${study.id}`}
+          className="text-blue-600 dark:text-blue-400 font-medium"
+        >
+          View Case Study →
+        </Link>
+
+        {study.links?.live && (
+          <a
+            href={study.links.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-gray-500 dark:text-gray-400 underline hover:text-gray-700 dark:hover:text-gray-200"
+          >
+            Live
+          </a>
+        )}
+
+        {study.links?.repo && (
+          <a
+            href={study.links.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-gray-500 dark:text-gray-400 underline hover:text-gray-700 dark:hover:text-gray-200"
+          >
+            Repo
+          </a>
+        )}
+      </div>
     </div>
   );
 }
