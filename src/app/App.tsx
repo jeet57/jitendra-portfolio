@@ -1,37 +1,50 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
-import Home from '../pages/Home';
-import Experience from '../pages/Experience';
-import CaseStudies from '../pages/CaseStudies';
-import CaseStudyDetail from '../pages/CaseStudyDetail';
-import Architecture from '../pages/Architecture';
-import Contact from '../pages/Contact';
 import { useTheme } from "../hooks/useTheme";
 import { useScrollToTop } from "../hooks/useScrollToTop";
+import { ROUTES } from "../routes/paths";
+
+const Home = lazy(() => import('../pages/Home'));
+const Experience = lazy(() => import('../pages/Experience'));
+const CaseStudies = lazy(() => import('../pages/CaseStudies'));
+const CaseStudyDetail = lazy(() => import('../pages/CaseStudyDetail'));
+const Architecture = lazy(() => import('../pages/Architecture'));
+const Contact = lazy(() => import('../pages/Contact'));
+const NotFound = lazy(() => import('../pages/NotFound'));
 
 function ScrollToTopWrapper({ children }: { children: React.ReactNode }) {
   useScrollToTop();
   return <>{children}</>;
 }
 
+function RouteFallback() {
+  return (
+    <div className="max-w-6xl mx-auto px-6 py-24 text-center text-gray-500 dark:text-gray-400">
+      Loading…
+    </div>
+  );
+}
 
 export default function App() {
-  useTheme(); // 👈 global theme sync
+  useTheme(); // global theme sync
   return (
     <Router>
-       <ScrollToTopWrapper>
-           <MainLayout>
-             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/experience" element={<Experience />} />
-               <Route path="/case-studies" element={<CaseStudies />} />
-               <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
-               <Route path="/architecture" element={<Architecture />} />
-               <Route path="/contact" element={<Contact />} />
-             </Routes>
-           </MainLayout>
-           </ScrollToTopWrapper>
-         </Router>
+      <ScrollToTopWrapper>
+        <MainLayout>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path={ROUTES.home} element={<Home />} />
+              <Route path={ROUTES.experience} element={<Experience />} />
+              <Route path={ROUTES.caseStudies} element={<CaseStudies />} />
+              <Route path={ROUTES.caseStudyDetail} element={<CaseStudyDetail />} />
+              <Route path={ROUTES.architecture} element={<Architecture />} />
+              <Route path={ROUTES.contact} element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </MainLayout>
+      </ScrollToTopWrapper>
+    </Router>
   );
 }
