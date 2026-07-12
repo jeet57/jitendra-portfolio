@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# Jitendra Mishra — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site for Jitendra Mishra, Senior Frontend Engineer (React / TypeScript).
 
-Currently, two official plugins are available:
+**Live site:** https://jitendra-portfolio-ten.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What this is
 
-## React Compiler
+A single-page portfolio built to showcase enterprise frontend engineering work — case studies from Cognizant (JPMorgan Chase), DXC Technology (United Airlines), and Mindtree (Pantene, Metro, Link Group), along with full professional experience and architecture notes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- **React 19** + **TypeScript**
+- **Vite 7** for build tooling
+- **React Router 7** for client-side routing
+- **Redux Toolkit** for global UI state (theme)
+- **Tailwind CSS** for styling
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  app/          App bootstrap, providers, and routing
+  components/   Shared, reusable UI (Navbar, Footer, buttons, error boundary)
+  content/      Site-wide static content (nav items, contact/site metadata)
+  data/         Structured content data (experience history)
+  features/     Domain-specific logic and data (portfolio case studies, theme)
+  hooks/        Custom React hooks
+  layouts/      Shared page layout
+  pages/        Route-level page components
+  store/        Redux store configuration
+  styles/       Global Tailwind entry point
+  utils/        Small utilities (SEO helper)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # start local dev server
+npm run build      # type-check and build for production
+npm run preview    # preview the production build locally
+npm run lint       # run ESLint
 ```
+
+## Deployment
+
+Deployed on Vercel with SPA rewrites configured in `vercel.json` (all routes fall back to `index.html` for client-side routing).
+
+## Contact
+
+- Email: jeet.mishra57@gmail.com
+- LinkedIn: [linkedin.com/in/jitendra-mishra-1117025a](https://www.linkedin.com/in/jitendra-mishra-1117025a)
+- GitHub: [github.com/jeet57](https://github.com/jeet57)
