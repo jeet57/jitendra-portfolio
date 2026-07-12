@@ -1,17 +1,28 @@
+import { useEffect } from "react";
 import { experience } from "../data/experience.data";
+import { setSEO } from "../utils/seo";
 
 export default function Experience() {
+  useEffect(() => {
+    setSEO({
+      title: "Experience | Jitendra Mishra",
+      description:
+        "Professional experience of Jitendra Mishra, Senior Frontend Engineer — React, TypeScript, and enterprise UI systems.",
+      path: "/experience",
+    });
+  }, []);
+
   return (
     <section className="max-w-6xl mx-auto px-6">
-      <h2 className="text-3xl font-bold mb-10">
+      <h1 className="text-3xl font-bold mb-10">
         Professional Experience
-      </h2>
+      </h1>
 
       {experience.map((exp) => (
         <div key={exp.company} className="mb-10">
-          <h3 className="text-xl font-semibold">
+          <h2 className="text-xl font-semibold">
             {exp.role} – {exp.company}
-          </h3>
+          </h2>
 
           <p className="text-sm text-gray-500 mb-3">
             {exp.period}

@@ -9,6 +9,7 @@ export default function CaseStudies() {
       title: "Case Studies | Jitendra Mishra",
       description:
         "Enterprise React case studies focusing on performance, architecture, and scalability.",
+      path: "/case-studies",
     });
   }, []);
 

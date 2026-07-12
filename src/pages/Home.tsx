@@ -10,6 +10,7 @@ export default function Home() {
       title: "Jitendra Mishra | Senior Frontend Engineer (React, TypeScript)",
       description:
         "Senior Frontend Engineer with 9+ years experience building scalable, high-performance React applications using TypeScript, Redux Toolkit, and modern UI architectures.",
+      path: "/",
     });
   }, []);
 
