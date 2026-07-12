@@ -9,6 +9,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => dispatch(toggleTheme())}
+      aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
       className="px-3 py-1 border rounded text-sm text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white"
     >
       {mode === "light" ? "🌙 Dark" : "☀️ Light"}

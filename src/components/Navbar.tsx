@@ -1,4 +1,4 @@
-//  import ThemeToggle from './ThemeToggle';
+import ThemeToggle from "./ThemeToggle";
 import { NavLink } from "react-router-dom";
 import { NAV_ITEMS } from "../content";
 
@@ -21,9 +21,9 @@ export default function Navbar() {
     </NavLink>
   ))}
 
-  {/* <div className="ml-auto">
+  <div className="ml-auto">
     <ThemeToggle />
-  </div> */}
+  </div>
 </nav>
 
   );
