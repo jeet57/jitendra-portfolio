@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
+import { memo } from "react";
 import type { CaseStudy } from "./caseStudies.data";
 
 type Props = {
   study: CaseStudy;
 };
 
-export default function CaseStudyCard({ study }: Props) {
+function CaseStudyCard({ study }: Props) {
   return (
     <div className="border rounded-lg p-6 dark:border-gray-700 bg-white dark:bg-gray-900">
       <h3 className="text-xl font-semibold mb-1">
@@ -64,3 +65,5 @@ export default function CaseStudyCard({ study }: Props) {
     </div>
   );
 }
+
+export default memo(CaseStudyCard);
