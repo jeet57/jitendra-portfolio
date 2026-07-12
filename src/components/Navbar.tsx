@@ -4,7 +4,7 @@ import { NAV_ITEMS } from "../content";
 
 export default function Navbar() {
   return (
-    <nav className="border-b px-6 py-4 flex items-center gap-6 bg-white dark:bg-gray-900">
+    <nav aria-label="Primary" className="border-b px-6 py-4 flex items-center gap-6 bg-white dark:bg-gray-900">
   {NAV_ITEMS.map(item => (
     <NavLink
       key={item.path}
