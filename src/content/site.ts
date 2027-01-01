@@ -9,7 +9,7 @@ export const SITE = {
   openTo: "Senior and Lead Frontend Engineer roles with relocation and visa sponsorship",
   availability: "Open to Senior and Lead Frontend Engineer roles in Europe, North America, and remote",
   education: "B.Tech, Dr. A.P.J. Abdul Kalam Technical University, 2015",
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/Jitendra_Mishra_Europe_Frontend_Lead_CV.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/jitendra-mishra-1117025a",
     github: "https://github.com/jeet57",

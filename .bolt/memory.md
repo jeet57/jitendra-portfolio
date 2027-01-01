@@ -16,17 +16,16 @@
 
 - Inter font; zinc/blue restrained palette; dark mode supported.
 - Subtle fade-up animations; no percentage skill bars (color-coded levels instead); no emoji icons.
-- Mobile hamburger navigation; Vite default stylesheet removed.
-- Single-page layout reading from a central data file (old content file removed as unused).
+- Mobile hamburger navigation; single-page layout reading from a central data file.
 
 ## Decisions, constraints & rationale
 
 - Skills.tsx reported missing in a stale terminal error; verified to exist — build, lint, and 6 tests all pass.
 - Case study metrics (~30% load-time improvement, 80%+ test coverage) carried over from the user's original site, pending user verification.
-- Resume download served via a clearly-marked placeholder PDF.
+- Real CV is now wired up: resume download buttons (hero, About, Contact, footer) point to the user's actual PDF (kept under a private filename), served as "Jitendra-Mishra-Resume.pdf"; placeholder removed. Production build verified.
 
 ## Open questions & assumptions
 
-- User must replace placeholder resume PDF with the real one.
 - User to confirm or correct the carried-over metrics (~30%, 80%+).
 - Optional inputs awaited: professional headshot; links to public articles/repos for Architecture notes.
+- Portfolio is otherwise complete and ready to share.
