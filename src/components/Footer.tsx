@@ -1,12 +1,58 @@
+import { Link } from "react-router-dom";
+import { NAV_ITEMS, SITE } from "../content";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-gray-200 dark:bg-gray-700 mt-8">
-      <div className="container mx-auto px-4 py-4 text-center text-gray-600 dark:text-gray-300">
-      © {new Date().getFullYear()} Jitendra Mishra. Built with React and Tailwind CSS.
+    <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="container-page flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{SITE.name}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            {SITE.title} · {SITE.location}
+          </p>
+        </div>
+
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={`mailto:${SITE.email}`}
+            className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Email
+          </a>
+          <a
+            href={SITE.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={SITE.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            GitHub
+          </a>
+          <a
+            href={SITE.resumeUrl}
+            download
+            className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Resume
+          </a>
+        </nav>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

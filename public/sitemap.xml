@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jitendra-portfolio-ten.vercel.app/</loc></url>
+  <url><loc>https://jitendra-portfolio-ten.vercel.app/about</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/experience</loc></url>
+  <url><loc>https://jitendra-portfolio-ten.vercel.app/skills</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies</loc></url>
+  <url><loc>https://jitendra-portfolio-ten.vercel.app/architecture</loc></url>
+  <url><loc>https://jitendra-portfolio-ten.vercel.app/leadership</loc></url>
+  <url><loc>https://jitendra-portfolio-ten.vercel.app/contact</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/arora-configurable-form-engine</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/united-cargo-frontend</loc></url>
-  <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/metro-nom</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/pantene-latam</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/pantene-de</loc></url>
+  <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/metro-nom</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/miraqle</loc></url>
   <url><loc>https://jitendra-portfolio-ten.vercel.app/case-studies/additional-projects</loc></url>
-  <url><loc>https://jitendra-portfolio-ten.vercel.app/architecture</loc></url>
-  <url><loc>https://jitendra-portfolio-ten.vercel.app/contact</loc></url>
 </urlset>

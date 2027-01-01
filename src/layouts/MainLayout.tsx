@@ -12,7 +12,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-grow container mx-auto px-4 py-8">
+      <main id="main-content" className="flex-grow">
         {children}
       </main>
       <Footer />

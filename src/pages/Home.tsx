@@ -1,66 +1,51 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { setSEO } from "../utils/seo";
 import ResumeButton from "../components/ResumeButton";
+import { HOME, SITE } from "../content";
+import { ROUTES } from "../routes/paths";
 
 export default function Home() {
-  // ✅ SEO for Home Page
-  useEffect(() => {
-    setSEO({
-      title: "Jitendra Mishra | Senior Frontend Engineer (React, TypeScript)",
-      description:
-        "Senior Frontend Engineer with 9+ years experience building scalable, high-performance React applications using TypeScript, Redux Toolkit, and modern UI architectures.",
-      path: "/",
-    });
-  }, []);
+  setSEO({
+    title: "Jitendra Mishra | Senior Frontend Engineer (React, JavaScript)",
+    description:
+      "Senior Frontend Engineer with 10.5+ years building scalable, high-performance enterprise React applications. JavaScript, React.js, Redux, frontend architecture.",
+    path: "/",
+  });
 
   return (
-    <section className="max-w-5xl mx-auto px-6  text-center">
-      {/* Greeting */}
-      <h1 className="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-        Hi, I'm <span className="text-blue-600 dark:text-blue-400">Jitendra Mishra</span>
+    <section className="container-page animate-fade-up pt-16 md:pt-24">
+      <p className="eyebrow">{SITE.location} · Open to international relocation</p>
+
+      <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-zinc-900 md:text-5xl dark:text-zinc-100">
+        {HOME.headline}
       </h1>
 
-      {/* Subtitle */}
-      <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8">
-  Senior Frontend Engineer with 9+ years of experience specializing in
-  frontend architecture, performance optimization, and scalable UI systems
-  built with React, TypeScript, and Redux Toolkit.
-</p>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {HOME.intro}
+      </p>
 
-
-      {/* Primary CTA buttons */}
-      <div className="flex flex-col md:flex-row justify-center gap-4">
-        <Link
-          to="/experience"
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition"
-        >
-          View Experience
-        </Link>
-
-        <Link
-          to="/case-studies"
-          className="bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-lg shadow-lg hover:bg-gray-800 dark:hover:bg-gray-300 transition"
-        >
-          View Case Studies
-        </Link>
-
-        <Link
-          to="/contact"
-          className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-6 py-3 rounded-lg shadow-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition"
-        >
-          Get in Touch
-        </Link>
+      <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
+        {HOME.expertise.map((item, index) => (
+          <span key={item} className="flex items-center gap-2">
+            {index > 0 && <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-700">·</span>}
+            {item}
+          </span>
+        ))}
       </div>
-      <p className="mt-6 text-sm text-gray-500">
-  React · TypeScript · Redux Toolkit · React Query · Tailwind · Performance · Architecture
-</p>
 
-
-      {/* Resume Download */}
-      <div className="mt-8">
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Link to={ROUTES.caseStudies} className="btn-primary">
+          View Projects
+        </Link>
         <ResumeButton />
+        <Link to={ROUTES.contact} className="btn-secondary">
+          Contact
+        </Link>
       </div>
+
+      <p className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">
+        {SITE.yearsOfExperience} years of experience · {HOME.relocationNote}
+      </p>
     </section>
   );
 }

@@ -10,9 +10,12 @@ const SITE_URL = "https://jitendra-portfolio-ten.vercel.app";
 
 const staticPaths = [
   ROUTES.home,
+  ROUTES.about,
   ROUTES.experience,
+  ROUTES.skills,
   ROUTES.caseStudies,
   ROUTES.architecture,
+  ROUTES.leadership,
   ROUTES.contact,
 ];
 

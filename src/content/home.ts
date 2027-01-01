@@ -1,14 +1,16 @@
+import { SITE } from "./site";
+
 export const HOME = {
-  headline: "Senior Frontend Engineer",
+  headline: SITE.headline,
   intro:
-    "Senior Frontend Engineer with 9+ years of experience specializing in frontend architecture, performance optimization, and scalable UI systems built with React, JavaScript,Redux Toolkit, and TypeScript.",
-  highlights: [
-    "React",
+    "I build scalable, maintainable and high-performance frontend applications for enterprise products, with a focus on engineering quality, architecture and team collaboration.",
+  expertise: [
     "JavaScript",
-    "TypeScript",
-    "Redux Toolkit",
-    "GitHub",
-    "Tailwind",
-    "Frontend Architecture",
+    "React.js",
+    "Redux",
+    "Enterprise UI Architecture",
+    "Performance",
+    "Accessibility",
   ],
+  relocationNote: "Open to relocation with employer-sponsored work visa",
 };
