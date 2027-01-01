@@ -4,7 +4,7 @@ type SeoConfig = {
   path?: string; // e.g. "/case-studies/arora-configurable-form-engine"
 };
 
-const SITE_URL = "https://jitendra-portfolio-ten.vercel.app";
+const SITE_URL = "https://jitendramishra.vercel.app";
 
 /** Sets the `content` attribute of a meta tag matched by `selector`, creating it if absent. */
 function setMetaContent(selector: string, value: string) {
