@@ -1,31 +1,31 @@
 export const LEADERSHIP = {
   intro:
-    "My leadership experience is technical and hands-on: helping developers grow, keeping code quality high, and making sure complex frontend work is broken down in a way teams can deliver reliably. I have not held formal management responsibilities.",
+    "My leadership is hands-on and technical: setting direction, making architecture decisions visible, raising engineering standards and helping frontend developers deliver with more confidence. I do not claim formal people-management responsibility.",
   areas: [
     {
-      title: "Mentoring developers",
+      title: "Squad direction & mentoring",
       description:
-        "Currently mentoring two developers as part of my day-to-day responsibilities: regular pairing sessions, guidance on React and state management patterns, and help turning ambiguous requirements into concrete, shippable tasks.",
+        "Direct and mentor a frontend squad in the TD Bank assignment, helping developers reason through React, TypeScript, micro-frontend integration and delivery decisions.",
     },
     {
-      title: "Code reviews & engineering standards",
+      title: "Architecture standards",
       description:
-        "Lead frontend code reviews for my team — reviewing for correctness, maintainability and adherence to agreed component and state patterns, and using reviews to spread those standards rather than just enforce them.",
+        "Define and reinforce boundaries for host-shell and micro-frontend integration, shared dependencies, state ownership and reusable UI patterns in a banking environment.",
     },
     {
-      title: "Architecture discussions",
+      title: "Peer reviews & quality",
       description:
-        "Contribute to frontend architecture decisions: state management approach, component structure, migration strategy (Angular to React, AngularJS to React) and the trade-offs between them.",
+        "Lead peer code reviews for correctness, maintainability, testability and security hygiene, turning review standards into shared team habits rather than gatekeeping.",
     },
     {
-      title: "Breaking down complex tasks",
+      title: "Security and production ownership",
       description:
-        "Translate large enterprise requirements into scoped, estimable frontend tasks — particularly for configuration-driven features where the work is designing the right data model, not just building screens.",
+        "Coordinate remediation of critical and high-severity findings from Veracode and Snyk scans, and support Docker and CI/CD release workflows across staging and production.",
     },
     {
-      title: "Cross-functional collaboration",
+      title: "Cross-functional delivery",
       description:
-        "Work directly with backend engineers, QA and product teams on API contracts, UAT cycles and release readiness, and support production releases when frontend issues surface.",
+        "Collaborate with product, backend, QA, security and international engineering teams on technical estimation, release readiness, defects and multi-market delivery.",
     },
   ],
 };

@@ -14,52 +14,60 @@ export const BASIS_LABELS: Record<ArchitectureNote["basis"], string> = {
 
 export const ARCHITECTURE_NOTES: ArchitectureNote[] = [
   {
+    id: "federated-banking-flows",
+    title: "Micro-frontends for independent banking delivery",
+    topic: "Micro-frontends & Module Federation",
+    basis: "production",
+    summary:
+      "How a unified banking host shell can integrate Wire Payment and Account Transfer micro-frontends while preserving squad ownership, independent deployments and explicit state boundaries.",
+  },
+  {
     id: "config-driven-ui",
     title: "Configuration-driven UI: when forms become data",
     topic: "Scalable frontend architecture",
     basis: "production",
     summary:
-      "From a banking form engine migration: when the number of form variants keeps growing, moving variability from code into configuration beats duplicating components — and here is where that trade-off pays for itself.",
-  },
-  {
-    id: "centralized-form-state",
-    title: "One state pattern for complex form workflows",
-    topic: "State management",
-    basis: "production",
-    summary:
-      "Why Redux Toolkit was the right call for form, validation and submission state in enterprise workflows, and how enforcing a single pattern early was cheaper than retrofitting one later.",
+      "From the Advance Arora banking platform: moving field visibility, validation and conditional behaviour into configuration instead of duplicating screen code.",
   },
   {
     id: "enterprise-rendering-performance",
-    title: "Keeping data-heavy enterprise screens fast",
+    title: "Keeping enterprise screens fast",
     topic: "React rendering & performance",
     basis: "production",
     summary:
-      "Code-splitting, lazy loading and memoisation applied to a real form engine and large shipment datasets — including a measured ~30% reduction in initial load time.",
+      "Route-based code splitting, lazy loading, render caching and bundle optimisation applied to a financial SPA, with a reported 30% improvement in initial rendering.",
   },
   {
-    id: "multi-region-frontend",
-    title: "Multi-region frontends: one codebase, content as variation",
-    topic: "API integration patterns",
+    id: "data-fetching-boundaries",
+    title: "Reducing redundant requests in financial SPAs",
+    topic: "Data layer architecture",
     basis: "production",
     summary:
-      "From consolidating five Pantene country sites: GeoIP routing, a headless CMS as the variation mechanism, and why a shared release train was cheaper than five diverging codebases.",
+      "How REST and GraphQL data-fetching layers with TanStack Query made caching and request ownership explicit, with a reported 40% reduction in redundant network requests.",
   },
   {
     id: "legacy-migration-strategy",
     title: "Incremental migration beats the big-bang rewrite",
-    topic: "Scalable frontend architecture",
+    topic: "Modernisation strategy",
     basis: "production",
     summary:
-      "Two migrations (Angular to React, AngularJS to React) done screen by screen behind live operations — and the sequencing rules that kept both low-risk.",
+      "Two migration contexts — AngularJS/jQuery to React and legacy banking forms to React — where small release-safe steps protected live operations.",
   },
   {
-    id: "accessible-data-ui",
-    title: "Accessibility as a requirement in data-heavy UIs",
-    topic: "Accessibility",
+    id: "multi-region-frontend",
+    title: "Regional storefronts: rendering and content as separate concerns",
+    topic: "SSR, ISR & headless CMS",
     basis: "production",
     summary:
-      "Semantic markup, keyboard navigation and contrast applied to investor-facing and operational enterprise screens — and what changes when accessibility is scoped in from the start.",
+      "SSR, ISR, GraphQL and Contentful used together for Pantene regional storefronts, balancing SEO, Core Web Vitals and content publishing autonomy.",
+  },
+  {
+    id: "secure-frontend-delivery",
+    title: "Security scanning as a delivery responsibility",
+    topic: "Frontend security",
+    basis: "production",
+    summary:
+      "Working with Veracode SAST and Snyk SCA in a banking delivery workflow, treating critical and high-severity findings as release-quality concerns.",
   },
   {
     id: "design-systems",
@@ -67,7 +75,7 @@ export const ARCHITECTURE_NOTES: ArchitectureNote[] = [
     topic: "Design systems",
     basis: "learning",
     summary:
-      "Notes from studying how token-based design systems scale across teams — approached from experience building shared component libraries, but not yet applied to a full system in production.",
+      "Notes from studying how token-based systems scale across teams, grounded in experience building reusable component standards rather than claiming ownership of a full production design system.",
   },
   {
     id: "frontend-observability",
@@ -75,14 +83,6 @@ export const ARCHITECTURE_NOTES: ArchitectureNote[] = [
     topic: "Observability",
     basis: "learning",
     summary:
-      "An area I am actively building depth in: error tracking, Web Vitals monitoring and user-facing telemetry for frontend teams.",
-  },
-  {
-    id: "micro-frontends",
-    title: "Micro-frontends: a sceptic's reading list",
-    topic: "Micro-frontends",
-    basis: "learning",
-    summary:
-      "My assessment from study, not production: the coordination costs of micro-frontends are real, and most enterprise problems I have seen are better solved with modular monolith frontend architecture.",
+      "An area for continued depth: error tracking, Web Vitals monitoring and user-facing telemetry for frontend teams.",
   },
 ];

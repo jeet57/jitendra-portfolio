@@ -2,7 +2,7 @@ import { SITE } from "./site";
 
 export const CONTACT = {
   intro:
-    "I'm open to Senior and Lead Frontend Engineer roles with product companies, including roles with relocation and visa sponsorship in Europe and North America.",
+    "I am open to Senior and Lead Frontend Engineer roles where I can own frontend architecture, engineering quality and delivery for a serious product team.",
   availability: SITE.availability,
   email: SITE.email,
   socials: SITE.socials,

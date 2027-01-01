@@ -1,80 +1,94 @@
 export type Role = {
-  company: string;
-  role: string;
+  employer: string;
+  client?: string;
+  title: string;
   period: string;
+  location: string;
   summary: string;
   contributions: string[];
-  decisions?: string[];
+  technologies: string[];
 };
 
 export const EXPERIENCE: Role[] = [
   {
-    company: "Cognizant",
-    role: "Senior Associate (Senior Frontend Engineer – React)",
-    period: "Jun 2023 – Present",
+    employer: "Cognizant",
+    client: "TD Bank",
+    title: "Senior Associate — Frontend Lead",
+    period: "Mar 2026 – Present",
+    location: "Bangalore, India",
     summary:
-      "Frontend engineering for a global banking client, rebuilding a legacy Angular form platform as a configuration-driven React system. Mentors two developers and leads frontend code reviews.",
+      "Frontend lead for a banking assignment focused on federated Wire Payment and Account Transfer micro-frontends integrated into a unified host shell.",
     contributions: [
-      "Rebuilt a legacy Angular enterprise form engine as a configuration-driven React application, now the primary platform for new business workflows",
-      "Implemented centralised state management with Redux Toolkit across form, validation and submission flows",
-      "Reduced initial load time by roughly 30% through code-splitting, lazy loading and memoisation of heavy rendering paths",
-      "Reached over 80% unit and integration test coverage with Jest and React Testing Library",
-      "Mentors two developers through code reviews, pairing sessions and task breakdown",
-      "Supports UAT and production releases, diagnosing and resolving release-blocking frontend defects",
+      "Architected and integrated Wire Payment and Account Transfer micro-frontends into a unified banking host shell",
+      "Enabled independent squad deployments through Vite Module Federation, React.js, TypeScript and Zustand",
+      "Directed and mentored a frontend squad, driving architectural standards, peer code reviews and AI-assisted workflows",
+      "Accelerated sprint velocity by 25% through GitHub Copilot and Cursor-assisted delivery workflows",
+      "Remediated 100% of critical and high-severity findings identified through Veracode and Snyk scans",
+      "Streamlined Docker builds and CI/CD release workflows across staging and production banking environments",
     ],
-    decisions: [
-      "Chose a configuration-driven architecture over a page-by-page rewrite, so new forms are expressed as data rather than new components",
-      "Standardised reusable component patterns for the team to reduce duplicated UI code",
-    ],
+    technologies: ["React.js", "TypeScript", "Vite", "Module Federation", "Zustand", "Docker", "CI/CD", "Veracode", "Snyk"],
   },
   {
-    company: "DXC Technology",
-    role: "Senior Software Engineer (Frontend – React)",
+    employer: "Cognizant",
+    client: "JPMorgan Chase",
+    title: "Senior Associate — Frontend Developer",
+    period: "Jun 2023 – Feb 2026",
+    location: "Bangalore, India",
+    summary:
+      "Frontend development for high-throughput financial SPAs and configurable banking workflows.",
+    contributions: [
+      "Engineered responsive financial SPAs using React.js, TypeScript and Redux Toolkit",
+      "Accelerated initial rendering by 30% through route-based code splitting, lazy loading, render caching and bundle optimisation",
+      "Designed REST and GraphQL data-fetching layers with TanStack Query, reducing redundant network requests by 40%",
+      "Established modular UI component standards and drove automated test coverage above 80% with Jest and React Testing Library",
+      "Lowered production regressions by 35% through stronger component standards and automated testing",
+    ],
+    technologies: ["React.js", "TypeScript", "Redux Toolkit", "TanStack Query", "REST", "GraphQL", "Jest", "React Testing Library"],
+  },
+  {
+    employer: "DXC Technology",
+    client: "United Airlines",
+    title: "Senior Software Developer",
     period: "May 2022 – Jun 2023",
+    location: "Bangalore, India",
     summary:
-      "Frontend development on cargo booking and freight management modules for United Airlines' enterprise logistics systems.",
+      "Frontend and API development for mission-critical cargo management and freight booking operations.",
     contributions: [
-      "Developed and enhanced React modules for cargo booking and freight management workflows used by drivers, shippers and airline operations",
-      "Migrated legacy AngularJS and jQuery screens to a modern React architecture",
-      "Optimised rendering for data-heavy screens working with large shipment datasets",
-      "Resolved critical UAT and production issues in a fast-paced release environment",
-      "Collaborated with backend, QA and product teams across Agile ceremonies and releases",
+      "Built cargo management and freight booking modules using React.js and Express.js for 10,000+ daily freight records",
+      "Led the incremental migration of legacy AngularJS and jQuery modules to React.js",
+      "Reduced technical debt by 40% and improved maintainability through the migration programme",
+      "Resolved more than 95% of QA, UAT and production defects within SLA",
     ],
+    technologies: ["React.js", "JavaScript", "Express.js", "Redux", "REST APIs", "AngularJS", "jQuery"],
   },
   {
-    company: "Mindtree",
-    role: "Senior Software Engineer",
+    employer: "Mindtree Ltd",
+    client: "Procter & Gamble / Pantene — German Markets",
+    title: "Senior Software Developer",
     period: "Jul 2019 – Apr 2022",
+    location: "Bangalore, India",
     summary:
-      "Frontend modernisation for global retail and consumer clients, including Metro Cash & Carry and Pantene.",
+      "Modernisation of global consumer portals for Pantene across German regional markets, with international product and backend collaboration.",
     contributions: [
-      "Migrated legacy applications to React-based architectures for global retail clients, reducing technical debt",
-      "Built the Pantene LATAM platform consolidating five regional websites into a single Next.js application with GeoIP routing and a headless CMS",
-      "Migrated the Pantene Germany website to Next.js with Contentful and GraphQL, improving SEO and Core Web Vitals",
-      "Designed reusable UI components and shared frontend utilities adopted across projects",
-      "Ensured cross-browser compatibility, responsiveness and consistent UI behaviour across devices",
+      "Re-architected regional storefronts on Next.js, Tailwind CSS, GraphQL and Contentful CMS",
+      "Implemented SSR and ISR rendering strategies with headless CMS delivery",
+      "Improved Core Web Vitals and organic SEO visibility by 25%",
+      "Partnered with international product and backend teams across Europe to deliver multi-market releases on time",
     ],
+    technologies: ["Next.js", "React", "Tailwind CSS", "GraphQL", "Contentful", "SSR", "ISR"],
   },
   {
-    company: "Jireh Software Solutions",
-    role: "Web Developer",
-    period: "2018 – 2019",
-    summary: "Client web application development across property, education and tourism domains.",
+    employer: "Jireh Software Solutions & Regnant Technologies",
+    title: "Software Developer",
+    period: "Apr 2016 – Jun 2019",
+    location: "Bangalore, India",
+    summary:
+      "Early-career full-stack and frontend delivery across client systems.",
     contributions: [
-      "Built web applications with JavaScript, PHP and MySQL for multiple client domains",
-      "Developed responsive, cross-browser compatible interfaces and REST API integrations",
-      "Handled deployment, maintenance and direct client support",
+      "Delivered 23+ full-stack and cross-browser responsive web applications across client systems",
+      "Built interfaces and integrations using JavaScript, PHP with CodeIgniter, MySQL, HTML5 and CSS3",
+      "Worked across requirements, implementation, deployment, maintenance and client support",
     ],
-  },
-  {
-    company: "Regnant Technologies",
-    role: "Software Developer",
-    period: "2016 – 2018",
-    summary: "Early-career development work on existing web products.",
-    contributions: [
-      "Enhanced existing web applications and delivered new UI features",
-      "Collaborated on requirement analysis, bug fixes and production support",
-      "Built frontend fundamentals through real-world delivery and deployment exposure",
-    ],
+    technologies: ["JavaScript", "PHP", "CodeIgniter", "MySQL", "HTML5", "CSS3", "WordPress"],
   },
 ];

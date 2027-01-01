@@ -1,19 +1,20 @@
 export const ABOUT = {
   intro:
-    "I am a frontend engineer with over ten years of experience building web applications — the last six focused on enterprise React systems for banking, logistics, retail and consumer brands.",
+    "I am a Senior / Lead Frontend Engineer with 10.5+ years of experience architecting, modernising and scaling web applications for financial, airline and consumer brands.",
   journey:
-    "I started with PHP and JavaScript during the first four years of my career, building client web applications end to end. That background taught me how the web works at every layer before I specialised in React in 2019. Since then I have worked as a frontend specialist on large enterprise platforms: a configurable form engine for a global bank, cargo and luggage systems for an airline, and multi-country web platforms for consumer brands.",
+    "I started with JavaScript and PHP, delivering responsive web applications end to end before specialising in React. Since 2019, my work has focused on enterprise frontend systems: federated banking payment flows, configurable financial forms, high-volume airline operations, and server-rendered multi-market storefronts.",
   approach:
-    "My approach to frontend problems is to treat the UI layer as an engineering system, not a set of screens: make variability live in configuration and data rather than duplicated code, keep state predictable with a single well-enforced pattern, and treat performance and accessibility as requirements rather than an optimisation pass at the end.",
+    "I treat the frontend as an engineering system rather than a collection of screens. That means choosing clear boundaries, keeping state and data flows predictable, making performance part of the design, and giving teams reusable patterns that hold up as products and squads grow.",
   collaboration:
-    "I currently mentor two developers as part of my day-to-day responsibilities — reviewing their code, pairing on complex problems and helping them break large tasks into shippable pieces. I also lead frontend code reviews and contribute to the standards my team follows.",
+    "In my current Cognizant assignment with TD Bank, I direct and mentor a frontend squad, set architectural standards, lead peer reviews and help the team use AI-assisted tools responsibly. I work closely with product, backend, QA, security and release teams across banking environments.",
   architectureInterest:
-    "I am particularly interested in frontend architecture: component and state architecture for large applications, rendering performance, and how design systems and configuration-driven UI let teams ship faster without accumulating debt. I am now looking to bring that experience into a lead frontend role on an international product team.",
+    "My strongest interests are micro-frontend boundaries, frontend system design, component and design-system architecture, rendering performance, and the practical trade-offs required to ship safely in regulated enterprise environments.",
   facts: [
-    { label: "Experience", value: "10.5+ years in frontend development" },
-    { label: "Core stack", value: "JavaScript, React.js, Redux, HTML5, CSS3" },
-    { label: "Currently", value: "Senior Associate at Cognizant, mentoring 2 developers" },
-    { label: "Education", value: "B.Tech, Dr. A.P.J. Abdul Kalam Technical University, 2015" },
-    { label: "Based in", value: "India — open to international relocation" },
+    { label: "Current role", value: "Senior Associate — Frontend Lead at Cognizant (Client: TD Bank)" },
+    { label: "Core stack", value: "React.js, Next.js, TypeScript, JavaScript" },
+    { label: "Leadership", value: "Frontend squad direction, mentoring and peer code reviews" },
+    { label: "Education", value: "B.Tech, Computer Science & Engineering" },
+    { label: "Certification", value: "Certified Scrum Developer (CSD), Scrum Alliance" },
+    { label: "Based in", value: "Bangalore, India — open to international relocation" },
   ],
 };

@@ -1,7 +1,10 @@
+export type DiagramKind = "microfrontend" | "form-engine" | "multi-region";
+
 export type CaseStudy = {
   id: string;
   title: string;
-  company: string;
+  employer: string;
+  client: string;
   role: string;
   duration: string;
   tech: string[];
@@ -11,330 +14,285 @@ export type CaseStudy = {
   solution: string;
   contribution: string[];
   decisions: { decision: string; rationale: string }[];
+  collaboration: string;
   performance?: string;
   testing: string;
   impact: { value: string; detail: string }[];
-  links?: {
-    live?: string;
-    repo?: string;
-  };
+  lessonsLearned: string;
+  diagram?: DiagramKind;
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "arora-configurable-form-engine",
-    title: "Configurable Form Engine for Enterprise Banking",
-    company: "Cognizant (Client: JPMorgan Chase)",
-    role: "Senior Associate / Senior React Developer",
-    duration: "Jun 2023 – Present",
-    tech: ["React", "JavaScript", "Redux Toolkit", "Jest", "React Testing Library", "Material UI"],
+    id: "td-bank-payment-micro-app",
+    title: "Payment Micro-App — Federated Banking Flows",
+    employer: "Cognizant",
+    client: "TD Bank",
+    role: "Senior Associate — Frontend Lead",
+    duration: "Mar 2026 – Present",
+    tech: ["React.js", "TypeScript", "Vite", "Module Federation", "Zustand", "Docker", "Veracode", "Snyk"],
     summary:
-      "Migration of a legacy Angular form platform to a configuration-driven React architecture that now powers new business workflows for a global bank.",
+      "Federated Wire Payment and Account Transfer micro-frontends integrated into a unified banking host shell, with independent squad deployments and enterprise security controls.",
     problem:
-      "The bank's existing form platform was built on legacy Angular. Every new business workflow meant writing new UI code, so form logic was duplicated across the system and became increasingly difficult to scale, maintain and optimise as complexity grew.",
+      "Banking payment capabilities needed to be delivered by separate squads without turning the host application into a tightly coupled release bottleneck.",
     challenge:
-      "The migration could not be a like-for-like rewrite: the platform had to keep serving existing workflows while new ones were being added, and the replacement had to make new forms cheaper to build — not just move the old cost from Angular to React.",
+      "The architecture had to isolate feature ownership while keeping navigation, shared dependencies, state boundaries, security checks and the host experience coherent in a Tier-1 banking environment.",
     solution:
-      "I rebuilt the form engine around a configuration-driven architecture: field visibility, default values, validation rules and conditional UI behaviour are expressed as data, not code. A fixed reusable rendering layer interprets that configuration, so new enterprise forms are assembled by writing configuration rather than building new components. Redux Toolkit centralises form state, validation state and submission state behind one predictable pattern regardless of how complex a configuration gets.",
+      "Architected and integrated Wire Payment and Account Transfer micro-frontends into a unified banking host shell using Vite Module Federation, React.js, TypeScript and Zustand. Dockerised builds and CI/CD workflows support the release model, while Veracode and Snyk scans are part of the quality and security process.",
     contribution: [
-      "Designed and built the configuration-driven form rendering architecture",
-      "Implemented the centralised Redux Toolkit state pattern for form, validation and submission flows",
-      "Built the reusable form component library with dynamic fields, defaults, validations and rule-based UI behaviour",
-      "Led the code reviews and component standards for the team working on the platform",
+      "Architected the host-shell integration for Wire Payment and Account Transfer micro-frontends",
+      "Established boundaries for isolated feature ownership and independent squad deployment",
+      "Directed and mentored the frontend squad through architecture standards and peer reviews",
+      "Streamlined containerised build and release workflows across staging and production",
     ],
     decisions: [
       {
-        decision: "Configuration over code for form variability",
+        decision: "Federated micro-frontends over a single tightly coupled banking frontend",
         rationale:
-          "Every new workflow previously meant duplicated UI code. Moving variability into data made new forms near-zero marginal cost, at the price of more upfront complexity in the rendering engine — a trade that pays off as form count grows.",
+          "Independent squads needed to release payment capabilities without coordinating every host release. Federation supports that ownership model, while the host shell preserves a unified user journey.",
       },
       {
-        decision: "Redux Toolkit over lighter state options",
+        decision: "Zustand for local micro-frontend state boundaries",
         rationale:
-          "Form state, validation state and submission state interact in complex workflows; one predictable centralised pattern was cheaper to enforce across a team than component-local state with ad-hoc propagation.",
+          "Feature state can remain close to the owning micro-frontend instead of creating a single cross-application store with unclear ownership.",
       },
       {
-        decision: "Performance as part of the architecture, not a later pass",
+        decision: "Security scanning in the delivery path",
         rationale:
-          "The rendering layer is heavier than the page-per-component model it replaced, so code-splitting, lazy loading and memoisation were designed in from the start rather than retrofitted.",
+          "Veracode and Snyk findings are treated as release-quality concerns, not a late audit; critical and high-severity findings were remediated as part of the work.",
       },
     ],
+    collaboration:
+      "Directed and mentored a frontend squad, set peer-review standards and worked across product, backend, security and release teams in banking environments.",
     performance:
-      "Code-splitting and lazy loading keep the initial bundle small; memoisation of heavy field components keeps large forms responsive. Measured result: roughly 30% reduction in initial load time.",
+      "The federated delivery model reduces release coupling and Docker/CI/CD streamlining reduces deployment friction. The CV does not provide a browser performance metric for this assignment.",
     testing:
-      "Over 80% unit and integration test coverage using Jest and React Testing Library, with coverage concentrated on the configuration interpreter and validation logic — the highest-risk areas of the engine.",
+      "Quality strategy includes automated frontend testing, peer review, Veracode SAST and Snyk SCA scanning. The CV does not specify a test coverage percentage for this assignment.",
     impact: [
       {
-        value: "~30% faster initial load",
-        detail: "Measured reduction in initial load time after code-splitting and lazy loading",
+        value: "100% independent squad deployments",
+        detail: "Wire Payment and Account Transfer squads can deploy their micro-frontends independently",
       },
       {
-        value: "80%+ test coverage",
-        detail: "Unit and integration coverage with Jest and React Testing Library",
+        value: "25% faster sprint velocity",
+        detail: "Reported improvement from standardised and AI-assisted delivery workflows",
       },
       {
-        value: "New forms via configuration",
-        detail: "Business workflows now ship as configuration instead of new UI code, shortening time-to-market",
-      },
-      {
-        value: "One state pattern",
-        detail: "Centralised Redux Toolkit pattern replaced duplicated, ad-hoc form state handling",
+        value: "100% critical/high findings remediated",
+        detail: "Veracode and Snyk findings addressed for the reported severity levels",
       },
     ],
+    lessonsLearned:
+      "Micro-frontends only create leverage when ownership and delivery boundaries are explicit. The host shell, dependency policy and security pipeline matter as much as the federation configuration.",
+    diagram: "microfrontend",
+  },
+  {
+    id: "arora-configurable-form-engine",
+    title: "Advance Arora — Configurable Banking Form Engine",
+    employer: "Cognizant",
+    client: "JPMorgan Chase",
+    role: "Senior Associate — Frontend Developer",
+    duration: "Jun 2023 – Feb 2026",
+    tech: ["React.js", "TypeScript", "Redux Toolkit", "TanStack Query", "Jest", "React Testing Library", "Material UI"],
+    summary:
+      "A configurable, reusable UI system for mission-critical financial workflows, modernised around React and stronger frontend engineering standards.",
+    problem:
+      "The existing configurable form platform had become difficult to scale and maintain as business workflows increased in complexity, with duplicated UI logic and performance bottlenecks.",
+    challenge:
+      "The replacement had to support complex financial forms, preserve predictable state transitions and improve delivery speed without simply moving legacy complexity into a new framework.",
+    solution:
+      "Built a configuration-driven React form engine where field visibility, default values, validation and conditional UI behaviour are expressed as data. Redux Toolkit centralises form and submission state, while reusable Material UI components keep the rendering layer consistent.",
+    contribution: [
+      "Built configurable and reusable React components for dynamic financial workflows",
+      "Established Redux Toolkit patterns for predictable form and validation state",
+      "Designed REST and GraphQL data-fetching layers with TanStack Query",
+      "Established modular UI component standards and supported the team through peer reviews",
+    ],
+    decisions: [
+      {
+        decision: "Configuration over duplicated page code",
+        rationale:
+          "New workflows can be assembled from configuration instead of introducing another bespoke screen, making the rendering system the durable investment.",
+      },
+      {
+        decision: "Centralised state for complex form workflows",
+        rationale:
+          "Form, validation and submission state interact in ways that benefit from a predictable team-wide pattern rather than scattered local state.",
+      },
+      {
+        decision: "Route-level loading and render optimisation",
+        rationale:
+          "Code splitting, lazy loading, render caching and bundle optimisation address the initial-load and repeated-render costs of a rich enterprise form platform.",
+      },
+    ],
+    collaboration:
+      "Worked with backend, QA and product teams on API integration, release readiness, UAT and production support for banking workflows.",
+    performance:
+      "Initial rendering speed improved by 30% through route-based code splitting, lazy loading, render caching and bundle optimisation.",
+    testing:
+      "Automated unit and integration coverage exceeded 80% using Jest and React Testing Library, lowering production regressions by 35%.",
+    impact: [
+      { value: "30% faster initial rendering", detail: "Reported improvement after rendering and bundle optimisation" },
+      { value: "40% fewer redundant requests", detail: "Reported reduction through resilient TanStack Query data-fetching layers" },
+      { value: "80%+ automated coverage", detail: "Jest and React Testing Library coverage across the UI system" },
+      { value: "35% fewer regressions", detail: "Reported reduction after component standards and automated testing" },
+    ],
+    lessonsLearned:
+      "For enterprise forms, the architecture should make the next workflow cheaper than the previous one. Configuration and predictable state are useful only when the rendering and validation contracts stay disciplined.",
+    diagram: "form-engine",
   },
   {
     id: "united-cargo-frontend",
-    title: "Airline Cargo & Freight Management System",
-    company: "DXC Technology (Client: United Airlines)",
-    role: "Senior Software Engineer",
+    title: "United Cargo — Freight Management System",
+    employer: "DXC Technology",
+    client: "United Airlines",
+    role: "Senior Software Developer",
     duration: "May 2022 – Jun 2023",
-    tech: ["React", "JavaScript", "Redux", "REST APIs", "Material UI"],
+    tech: ["React.js", "JavaScript", "Express.js", "Redux", "REST APIs"],
     summary:
-      "Frontend modules for airline cargo booking and freight workflows used by drivers, shippers and airline operations teams.",
+      "High-volume cargo management and freight booking modules for operational teams working with more than 10,000 daily freight records.",
     problem:
-      "Cargo and luggage operations needed a reliable, scalable UI to support shipment workflows across drivers, shippers and airline operations — with screens that had to stay responsive on large shipment datasets.",
+      "Cargo operations needed reliable booking and management interfaces that could handle high-volume operational data without becoming difficult to change.",
     challenge:
-      "The existing interfaces included legacy AngularJS and jQuery screens that were costly to maintain, and the data-heavy booking screens needed to remain responsive under realistic load.",
+      "The product included legacy AngularJS and jQuery modules alongside newer React work, so modernisation had to be incremental and release-safe.",
     solution:
-      "I developed and enhanced React modules for cargo booking and freight management, integrated them with REST APIs, and migrated legacy AngularJS and jQuery screens to the React architecture incrementally so existing operations were never blocked.",
+      "Built React.js and Express.js modules for freight booking, optimised UI rendering for large data volumes and led the incremental migration of legacy AngularJS and jQuery modules to React.js.",
     contribution: [
-      "Built and enhanced the React booking and freight management modules",
-      "Integrated REST APIs for shipment data and workflows",
-      "Migrated legacy AngularJS and jQuery screens to React incrementally",
-      "Diagnosed and fixed critical UAT and production defects",
+      "Built mission-critical cargo management and freight booking modules",
+      "Optimised UI rendering for 10,000+ daily freight records",
+      "Spearheaded incremental migration from AngularJS and jQuery to React.js",
+      "Resolved QA, UAT and production defects within SLA",
     ],
     decisions: [
       {
         decision: "Incremental migration over a big-bang rewrite",
         rationale:
-          "Live operations could not pause for a platform swap; migrating screen by screen kept risk contained and let each migrated screen prove itself in production.",
+          "Operational teams could not wait for a full platform replacement; screen-by-screen migration reduced delivery risk while steadily removing legacy cost.",
       },
       {
-        decision: "Virtualised and paginated rendering for large datasets",
+        decision: "Optimise the data-heavy paths first",
         rationale:
-          "Booking screens render large shipment lists; rendering everything up front was the main responsiveness risk, so data-heavy views were paginated and optimised rather than re-rendered wholesale.",
+          "The most visible user cost was rendering and navigating large freight datasets, so performance work focused on those operational views.",
       },
     ],
+    collaboration:
+      "Worked with backend, QA and product teams through Agile sprints, UAT and production support while maintaining release stability.",
     performance:
-      "Optimised client-side rendering for data-heavy enterprise screens working with large shipment datasets.",
+      "Optimised UI rendering for more than 10,000 daily freight records. The CV does not provide a specific page-load metric for this assignment.",
     testing:
-      "Regression coverage through the team's existing test suites, with emphasis on booking workflow edge cases surfaced during UAT.",
+      "Resolved more than 95% of QA, UAT and production defects within SLA, with release validation across the migrated and newly built modules.",
     impact: [
-      {
-        value: "Stable release operations",
-        detail: "Critical UAT and production issues resolved without blocking release trains",
-      },
-      {
-        value: "Legacy screens retired",
-        detail: "AngularJS and jQuery screens migrated to maintainable React architecture",
-      },
-      {
-        value: "Responsive data-heavy UI",
-        detail: "Large shipment datasets handled without degrading booking workflow performance",
-      },
+      { value: "10,000+ daily records", detail: "Operational freight data supported by the UI" },
+      { value: "40% less technical debt", detail: "Reported reduction after the incremental React migration" },
+      { value: "95%+ defects within SLA", detail: "Reported QA, UAT and production resolution rate" },
     ],
+    lessonsLearned:
+      "Migration strategy is a product decision as much as a technical one: small, observable steps protect live operations and create room to improve the architecture continuously.",
   },
   {
-    id: "pantene-latam",
-    title: "Pantene LATAM – Multi-Country Web Platform",
-    company: "Mindtree (Client: Pantene)",
-    role: "Senior Software Engineer",
-    duration: "Aug 2020 – Dec 2021",
-    tech: ["Next.js", "React", "Tailwind CSS", "GraphQL", "Contentful"],
+    id: "pantene-modern-webs",
+    title: "Pantene Modern Webs — German Markets",
+    employer: "Mindtree Ltd",
+    client: "Procter & Gamble / Pantene",
+    role: "Senior Software Developer",
+    duration: "Jul 2019 – Apr 2022",
+    tech: ["Next.js", "React", "Tailwind CSS", "GraphQL", "Contentful", "SSR", "ISR"],
     summary:
-      "Consolidation of five independently maintained country websites into a single Next.js platform with GeoIP routing and a headless CMS.",
+      "Modernised regional Pantene storefronts for German markets using server-rendered Next.js and headless CMS delivery.",
     problem:
-      "Five country-specific Pantene sites were maintained as separate codebases. Every shared fix had to be re-implemented five times, and content updates depended on engineering effort in each region.",
+      "Legacy consumer portals limited performance, SEO visibility and the speed at which regional teams could publish content.",
     challenge:
-      "Consolidation meant every region would share a release train — a real cost if one region needs an urgent isolated change. The architecture had to make per-region variation cheap without reintroducing five diverging codebases.",
+      "The platform needed a reusable regional architecture that balanced SEO-critical rendering with content autonomy and coordinated delivery across international teams.",
     solution:
-      "The five sites were merged into one Next.js platform using GeoIP-based routing at the edge to serve region-specific content from a single codebase. A headless CMS (Contentful) accessed over GraphQL lets regional marketing teams publish content without an engineering release, making content — not code — the unit of per-region variation.",
+      "Re-architected storefronts on Next.js, Tailwind CSS, GraphQL and Contentful CMS. SSR and ISR rendering strategies supported SEO and performance while headless CMS delivery separated content publishing from application releases.",
     contribution: [
-      "Built the Next.js frontend architecture with GeoIP-based regional routing",
-      "Integrated Contentful and GraphQL for region-specific content delivery",
-      "Built shared component patterns used across all five regional sites",
-      "Improved SEO structure and Core Web Vitals across regions",
+      "Re-architected regional storefronts with Next.js and reusable frontend patterns",
+      "Implemented SSR and ISR rendering strategies",
+      "Integrated Contentful CMS through GraphQL",
+      "Partnered with international product and backend teams across Europe",
     ],
     decisions: [
       {
-        decision: "One codebase with GeoIP routing over five separate sites",
+        decision: "SSR and ISR for different content lifecycles",
         rationale:
-          "The prior state — five diverging codebases with five-times-reimplemented fixes — was already the more expensive failure mode than a shared release train.",
+          "SEO-critical and frequently changing content benefit from different rendering and revalidation strategies; one rendering mode would not fit every page.",
       },
       {
-        decision: "Headless CMS as the variation mechanism",
+        decision: "Headless CMS over engineering-owned content releases",
         rationale:
-          "Regional differences are mostly content, so moving variation into Contentful decoupled publishing from engineering releases entirely.",
+          "Regional teams needed to publish campaign content without waiting for a frontend deployment.",
       },
     ],
+    collaboration:
+      "Partnered directly with international product and backend teams across Europe to coordinate multi-market releases.",
     performance:
-      "Next.js server-side rendering and static generation improved Core Web Vitals relative to the legacy sites.",
+      "Improved Core Web Vitals and organic SEO visibility by 25% through the modernised rendering and content architecture.",
     testing:
-      "Verification across five regional contexts — routing, content resolution and SEO behaviour tested per region.",
+      "Cross-browser, responsive and release verification across regional storefronts and content paths.",
     impact: [
-      {
-        value: "5 sites → 1 platform",
-        detail: "Shared fixes now implemented once instead of five times",
-      },
-      {
-        value: "Marketing self-service",
-        detail: "Regional teams publish content without engineering releases",
-      },
-      {
-        value: "Improved SEO",
-        detail: "Unified SEO structure and improved Core Web Vitals across regions",
-      },
+      { value: "25% improved SEO visibility", detail: "Reported improvement after SSR/ISR and CMS modernisation" },
+      { value: "Improved Core Web Vitals", detail: "Reported performance improvement for the regional storefronts" },
+      { value: "Multi-market releases", detail: "Delivered in collaboration with European product and backend teams" },
     ],
-  },
-  {
-    id: "pantene-de",
-    title: "Pantene Germany – Modern Web Migration",
-    company: "Mindtree (Client: Pantene Germany)",
-    role: "Senior Software Engineer",
-    duration: "Feb 2020 – Jul 2020",
-    tech: ["Next.js", "React", "Tailwind CSS", "GraphQL", "Contentful"],
-    summary:
-      "Migration of the Pantene Germany website to a modern Next.js architecture with a headless CMS — the pilot for the later LATAM consolidation.",
-    problem:
-      "The legacy brand website limited performance, SEO and content management efficiency; content updates required engineering involvement.",
-    challenge:
-      "The migration had to preserve existing SEO rankings while moving to a new rendering architecture and a new content workflow for the marketing team.",
-    solution:
-      "Migrated the site to Next.js with Contentful and GraphQL: server-side rendering for SEO-critical pages, and a CMS-driven content model that let the regional team update content directly.",
-    contribution: [
-      "Built the Next.js page architecture and component library",
-      "Integrated Contentful and GraphQL content delivery",
-      "Preserved and improved SEO structure during the migration",
-    ],
-    decisions: [
-      {
-        decision: "Server-side rendering for SEO-critical pages",
-        rationale:
-          "Brand pages live and die by search ranking, so rendering strategy was chosen for SEO first, with static generation where content allowed.",
-      },
-    ],
-    performance:
-      "Improved Core Web Vitals against the legacy site through Next.js rendering and optimised asset delivery.",
-    testing:
-      "Cross-browser and responsive verification, with SEO audits comparing the migrated site against the legacy baseline.",
-    impact: [
-      {
-        value: "Improved Core Web Vitals",
-        detail: "Measured against the legacy site's baseline",
-      },
-      {
-        value: "Faster content updates",
-        detail: "Regional team publishes directly through Contentful",
-      },
-      {
-        value: "Blueprint for LATAM",
-        detail: "Architecture and patterns reused for the five-site consolidation",
-      },
-    ],
+    lessonsLearned:
+      "A regional storefront is both a product surface and a publishing system. Rendering, content ownership and release coordination need to be designed together.",
+    diagram: "multi-region",
   },
   {
     id: "metro-nom",
-    title: "Metro NOM – Food Retail Platform",
-    company: "Mindtree (Client: Metro Cash & Carry)",
+    title: "Metro NOM — Food Retail Platform",
+    employer: "Mindtree Ltd",
+    client: "Metro Cash & Carry",
     role: "Senior Software Engineer",
     duration: "Jan 2021 – Apr 2022",
     tech: ["React", "JavaScript", "REST APIs"],
-    summary:
-      "React frontend for food retail and internal operational workflows at Metro Cash & Carry.",
-    problem:
-      "Metro needed a modern React-based frontend to support food retail and internal operational workflows, replacing ageing interfaces.",
-    challenge:
-      "The platform needed stable, repeated feature delivery across releases while remaining maintainable for the teams following on from it.",
-    solution:
-      "Built and enhanced React applications focused on reusable components and clean REST API integration, delivering stable features across multiple releases.",
-    contribution: [
-      "Built reusable React components for retail operational workflows",
-      "Integrated REST APIs for operational data",
-      "Delivered stable features across successive releases",
-    ],
-    decisions: [
-      {
-        decision: "Shared component library over per-feature UI code",
-        rationale:
-          "Recurring operational workflows (lists, forms, status views) were standardised into shared components to reduce duplication across releases.",
-      },
-    ],
+    summary: "React frontend delivery for food retail and internal operational workflows.",
+    problem: "Metro needed modern, maintainable interfaces for food retail and operational workflows.",
+    challenge: "Features needed to ship across repeated releases without recreating the same UI patterns each time.",
+    solution: "Built and enhanced React applications with reusable components and clean REST API integration.",
+    contribution: ["Built reusable React components for operational workflows", "Integrated REST APIs for operational data", "Delivered stable UI features across multiple releases"],
+    decisions: [{ decision: "Shared components over per-feature UI code", rationale: "Recurring lists, forms and status views were standardised to reduce duplication." }],
+    collaboration: "Worked with Agile delivery teams across requirements, implementation and release verification.",
     testing: "Feature-level verification and release regression testing across sprints.",
-    impact: [
-      {
-        value: "Stable multi-release delivery",
-        detail: "Features shipped reliably across successive sprints",
-      },
-      {
-        value: "Reduced duplication",
-        detail: "Shared components replaced per-feature UI code for recurring workflows",
-      },
-    ],
+    impact: [{ value: "Stable multi-release delivery", detail: "Features shipped reliably across successive sprints" }, { value: "Reduced duplication", detail: "Shared components supported recurring operational workflows" }],
+    lessonsLearned: "Reusable component boundaries create value when they reflect repeated product behaviour rather than abstracting every visual similarity.",
   },
   {
     id: "miraqle",
-    title: "Miraqle – Shareholder Information Platform",
-    company: "Mindtree (Client: Link Group)",
+    title: "Miraqle — Shareholder Information Platform",
+    employer: "Mindtree Ltd",
+    client: "Link Group",
     role: "Software Engineer",
     duration: "Jul 2019 – Jan 2020",
     tech: ["React", "JavaScript", "REST APIs"],
-    summary:
-      "React interfaces presenting shareholding and ownership data clearly for investors.",
-    problem:
-      "Investors needed a user-friendly interface to access shareholding and ownership information that was previously difficult to navigate.",
-    challenge: "Presenting dense financial data in a way that is accessible, responsive and quick to scan.",
-    solution:
-      "Developed React-based UI components that present shareholder data clearly, with responsive layouts and straightforward REST API integration.",
-    contribution: [
-      "Built responsive, data-driven React interfaces for shareholder information",
-      "Improved accessibility of investor-facing data",
-    ],
-    decisions: [
-      {
-        decision: "Accessible data presentation as a feature",
-        rationale:
-          "Investor information has a broad audience, so semantic markup and keyboard-friendly navigation were treated as requirements, not enhancements.",
-      },
-    ],
+    summary: "Responsive React interfaces presenting shareholding and ownership information clearly for investors.",
+    problem: "Investors needed a clearer way to access dense shareholding and ownership data.",
+    challenge: "The interface needed to stay scannable, responsive and accessible while presenting data-heavy content.",
+    solution: "Developed responsive React UI components with straightforward REST API integration and accessible data presentation.",
+    contribution: ["Built responsive data-driven React interfaces", "Improved accessibility of investor-facing data"],
+    decisions: [{ decision: "Accessible data presentation as a core requirement", rationale: "Semantic structure and keyboard-friendly navigation improve access to information for a broad investor audience." }],
+    collaboration: "Worked with delivery and API teams to shape data-driven UI behaviour.",
     testing: "Component-level verification and cross-device responsiveness checks.",
-    impact: [
-      {
-        value: "Clearer investor access",
-        detail: "Shareholding data presented in a scannable, responsive interface",
-      },
-    ],
+    impact: [{ value: "Clearer investor access", detail: "Shareholding data presented in a scannable responsive interface" }],
+    lessonsLearned: "Information architecture and accessibility matter as much as visual polish when the product is primarily data.",
   },
   {
     id: "additional-projects",
     title: "Early-Career Client & Product Projects",
-    company: "Jireh Software Solutions & Regnant Technologies",
-    role: "Web / Software Developer",
-    duration: "2016 – 2019",
-    tech: ["JavaScript", "PHP", "CodeIgniter", "MySQL", "WordPress"],
-    summary:
-      "Foundation years: end-to-end delivery of web applications across property management, education, tourism and internal reporting domains.",
-    problem:
-      "Multiple clients needed web-based solutions to support business operations such as property management, education platforms, tourism bookings and internal reporting.",
-    challenge:
-      "Working without the specialisation of a large team: requirements, frontend, integration, deployment and client support were handled end to end.",
-    solution:
-      "Designed and developed dynamic web applications using PHP, MySQL and JavaScript — responsive UIs, backend API integration and customised WordPress solutions per client requirements.",
-    contribution: [
-      "Delivered multiple production-ready client applications across domains",
-      "Implemented responsive, cross-browser compatible UIs",
-      "Handled deployment, maintenance and direct client support",
-    ],
+    employer: "Jireh Software Solutions & Regnant Technologies",
+    client: "Multiple client systems",
+    role: "Software Developer",
+    duration: "Apr 2016 – Jun 2019",
+    tech: ["JavaScript", "PHP", "CodeIgniter", "MySQL", "HTML5", "CSS3", "WordPress"],
+    summary: "End-to-end delivery of 23+ responsive web applications across client systems.",
+    problem: "Clients needed web applications to support business operations across different domains.",
+    challenge: "Requirements, frontend, integration, deployment and client support were often handled end to end.",
+    solution: "Delivered responsive applications and integrations using JavaScript, PHP, CodeIgniter, MySQL, HTML5, CSS3 and WordPress.",
+    contribution: ["Delivered 23+ full-stack and cross-browser responsive web applications", "Built interfaces and API integrations", "Handled deployment, maintenance and client support"],
     decisions: [],
-    testing: "Manual verification against client requirements; cross-browser and device testing.",
-    impact: [
-      {
-        value: "End-to-end delivery",
-        detail: "Production applications shipped across multiple client domains",
-      },
-      {
-        value: "Full-stack foundations",
-        detail: "Early experience across UI, APIs, databases and deployment",
-      },
-    ],
+    collaboration: "Worked directly with client stakeholders on requirements, fixes and delivery.",
+    testing: "Manual verification against requirements and cross-browser/device testing.",
+    impact: [{ value: "23+ applications", detail: "Responsive web applications delivered across client systems" }, { value: "End-to-end foundations", detail: "Experience across UI, APIs, databases, deployment and support" }],
+    lessonsLearned: "Early end-to-end ownership created the foundation for later frontend specialisation and system-level thinking.",
   },
 ];
