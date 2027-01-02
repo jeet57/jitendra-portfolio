@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { CASE_STUDIES } from "../features/portfolio/caseStudies.data";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -16,7 +16,7 @@ export default function CaseStudyDetail() {
   const { id } = useParams();
   const study = CASE_STUDIES.find((candidate) => candidate.id === id);
 
-  setSEO({
+  useSEO({
     title: study ? `${study.title} | Jitendra Mishra` : "Case Study | Jitendra Mishra",
     description: study ? study.summary : "Frontend engineering case study by Jitendra Mishra.",
     path: study ? `/case-studies/${study.id}` : "/case-studies",

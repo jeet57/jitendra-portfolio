@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO";
 import ResumeButton from "../components/ResumeButton";
 import CaseStudyCard from "../features/portfolio/CaseStudyCard";
 import { CASE_STUDIES } from "../features/portfolio/caseStudies.data";
@@ -8,7 +8,7 @@ import { HOME, LEADERSHIP, SITE, SKILL_CATEGORIES } from "../content";
 import { ROUTES } from "../routes/paths";
 
 export default function Home() {
-  setSEO({
+  useSEO({
     title: "Jitendra Mishra | Senior / Lead Frontend Engineer",
     description: "Senior / Lead Frontend Engineer with 10.5+ years building enterprise applications with React.js, Next.js, TypeScript and micro-frontends.",
     path: "/",

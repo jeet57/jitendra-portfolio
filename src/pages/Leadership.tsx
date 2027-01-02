@@ -1,8 +1,8 @@
 import { LEADERSHIP } from "../content/leadership";
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 
 export default function Leadership() {
-  setSEO({
+  useSEO({
     title: "Leadership & Collaboration | Jitendra Mishra",
     description:
       "How Jitendra Mishra works with teams — mentoring developers, leading code reviews, architecture discussions and cross-functional collaboration.",

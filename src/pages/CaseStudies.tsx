@@ -1,9 +1,9 @@
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 import CaseStudyCard from "../features/portfolio/CaseStudyCard";
 import { CASE_STUDIES } from "../features/portfolio/caseStudies.data";
 
 export default function CaseStudies() {
-  setSEO({
+  useSEO({
     title: "Engineering Case Studies | Jitendra Mishra",
     description: "Enterprise frontend case studies by Jitendra Mishra across TD Bank, JPMorgan Chase, United Airlines and Procter & Gamble.",
     path: "/case-studies",

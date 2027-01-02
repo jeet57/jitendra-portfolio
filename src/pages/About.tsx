@@ -1,9 +1,9 @@
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 import ResumeButton from "../components/ResumeButton";
 import { ABOUT, SITE } from "../content";
 
 export default function About() {
-  setSEO({
+  useSEO({
     title: "About | Jitendra Mishra",
     description:
       "About Jitendra Mishra — Senior Frontend Engineer with 10.5+ years building enterprise React applications, mentoring developers and leading frontend quality.",

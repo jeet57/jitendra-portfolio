@@ -1,9 +1,9 @@
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 import ResumeButton from "../components/ResumeButton";
 import { CONTACT, SITE } from "../content";
 
 export default function Contact() {
-  setSEO({
+  useSEO({
     title: "Contact | Jitendra Mishra",
     description: `Get in touch with ${SITE.name}, ${SITE.title}. Open to Senior and Lead Frontend Engineer roles with international relocation.`,
     path: "/contact",

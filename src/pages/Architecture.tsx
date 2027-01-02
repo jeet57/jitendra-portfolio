@@ -1,5 +1,5 @@
 import { ARCHITECTURE_NOTES, BASIS_LABELS } from "../content/architectureNotes";
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 
 const BASIS_STYLES = {
   production: "border-green-600/40 bg-green-50 text-green-800 dark:bg-green-950/40 dark:text-green-300",
@@ -8,7 +8,7 @@ const BASIS_STYLES = {
 } as const;
 
 export default function Architecture() {
-  setSEO({
+  useSEO({
     title: "Frontend Architecture & Engineering | Jitendra Mishra",
     description:
       "Architecture notes and engineering articles by Jitendra Mishra — React rendering, state management, scalable frontend architecture and accessibility, with experience basis clearly labelled.",

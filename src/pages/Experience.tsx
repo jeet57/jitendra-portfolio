@@ -1,8 +1,8 @@
-import { setSEO } from "../utils/seo";
+import { useSEO } from "../hooks/useSEO"
 import { EXPERIENCE } from "../data/experience.data";
 
 export default function Experience() {
-  setSEO({
+  useSEO({
     title: "Experience | Jitendra Mishra",
     description: "Professional experience of Jitendra Mishra across Cognizant, DXC Technology, Mindtree, banking, airline and consumer platforms.",
     path: "/experience",

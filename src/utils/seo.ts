@@ -1,6 +1,6 @@
 import { SITE } from "../content/site";
 
-type SeoConfig = {
+export type SeoConfig = {
   title: string;
   description?: string;
   path?: string;
