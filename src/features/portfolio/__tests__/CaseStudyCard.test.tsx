@@ -6,9 +6,12 @@ import { CASE_STUDIES } from "../caseStudies.data";
 
 describe("CaseStudyCard", () => {
   it("links the TD Bank project to its detailed case study", () => {
+    const study = CASE_STUDIES[0];
+    if (!study) throw new Error("TD Bank case study is missing");
+
     render(
       <MemoryRouter>
-        <CaseStudyCard study={CASE_STUDIES[0]} />
+        <CaseStudyCard study={study} />
       </MemoryRouter>,
     );
 
