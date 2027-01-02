@@ -1,42 +1,39 @@
+import { SITE } from "../content/site";
+
 type SeoConfig = {
   title: string;
   description?: string;
-  path?: string; // e.g. "/case-studies/arora-configurable-form-engine"
+  path?: string;
 };
 
-const SITE_URL = "https://jitendramishra.vercel.app";
-
-/** Sets the `content` attribute of a meta tag matched by `selector`, creating it if absent. */
 function setMetaContent(selector: string, value: string) {
-  let el = document.querySelector(selector);
-  if (!el) {
-    el = document.createElement("meta");
-    const [, attrName, attrValue] = selector.match(/\[(.+?)=['"](.+?)['"]\]/) ?? [];
-    if (attrName && attrValue) el.setAttribute(attrName, attrValue);
-    document.head.appendChild(el);
+  let element = document.querySelector(selector);
+  if (!element) {
+    element = document.createElement("meta");
+    const [, attribute, attributeValue] = selector.match(/\[(.+?)=['"](.+?)['"]\]/) ?? [];
+    if (attribute && attributeValue) element.setAttribute(attribute, attributeValue);
+    document.head.appendChild(element);
   }
-  el.setAttribute("content", value);
+  element.setAttribute("content", value);
 }
 
 export function setSEO({ title, description, path = "/" }: SeoConfig) {
   document.title = title;
+  const url = `${SITE.siteUrl}${path}`;
 
-  if (description) {
-    setMetaContent("meta[name='description']", description);
-  }
-
-  const url = `${SITE_URL}${path}`;
-
+  if (description) setMetaContent("meta[name='description']", description);
+  setMetaContent("meta[name='author']", SITE.name);
   setMetaContent("meta[property='og:title']", title);
   setMetaContent("meta[property='og:type']", "website");
   setMetaContent("meta[property='og:url']", url);
+  setMetaContent("meta[property='og:site_name']", `${SITE.name} — Portfolio`);
+  setMetaContent("meta[property='og:image']", `${SITE.siteUrl}/og.svg`);
+  setMetaContent("meta[property='og:image:alt']", `${SITE.name} — ${SITE.title}`);
+  setMetaContent("meta[name='twitter:card']", "summary_large_image");
+  setMetaContent("meta[name='twitter:title']", title);
+  setMetaContent("meta[name='twitter:image']", `${SITE.siteUrl}/og.svg`);
   if (description) {
     setMetaContent("meta[property='og:description']", description);
-  }
-
-  setMetaContent("meta[name='twitter:card']", "summary");
-  setMetaContent("meta[name='twitter:title']", title);
-  if (description) {
     setMetaContent("meta[name='twitter:description']", description);
   }
 

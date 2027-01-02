@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jitendra-portfolio-ten.vercel.app/sitemap.xml
+Sitemap: https://jitendramishra.vercel.app/sitemap.xml

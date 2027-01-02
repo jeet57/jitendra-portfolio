@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Jitendra Mishra — Senior / Lead Frontend Engineer</title>
+  <desc id="desc">React.js, Next.js, TypeScript, micro-frontends and frontend system design.</desc>
+  <rect width="1200" height="630" fill="#09090b"/>
+  <rect x="72" y="72" width="1056" height="486" rx="12" fill="#111827" stroke="#27272a"/>
+  <rect x="112" y="112" width="8" height="160" rx="4" fill="#2563eb"/>
+  <text x="160" y="190" fill="#fafafa" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700">Jitendra Mishra</text>
+  <text x="160" y="252" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="600">Senior / Lead Frontend Engineer</text>
+  <text x="160" y="334" fill="#a1a1aa" font-family="Arial, Helvetica, sans-serif" font-size="25">React.js · Next.js · TypeScript · Micro-frontends</text>
+  <text x="160" y="392" fill="#71717a" font-family="Arial, Helvetica, sans-serif" font-size="22">10.5+ years building scalable enterprise applications</text>
+  <text x="160" y="494" fill="#52525b" font-family="Arial, Helvetica, sans-serif" font-size="20">jitendramishra.vercel.app</text>
+</svg>
